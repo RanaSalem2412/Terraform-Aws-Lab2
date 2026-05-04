@@ -1,5 +1,5 @@
 resource "aws_security_group" "bastion_sg" {
-  vpc_id = aws_vpc.main.id
+  vpc_id = module.network.vpc_id
 
   ingress {
     description = "SSH from anywhere"

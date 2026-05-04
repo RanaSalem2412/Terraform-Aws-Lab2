@@ -1,12 +1,12 @@
 resource "aws_security_group" "app_sg" {
-  vpc_id = aws_vpc.main.id
+  vpc_id = module.network.vpc_id
 
   ingress {
     description = "SSH from VPC only"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = [aws_vpc.main.cidr_block]
+    cidr_blocks = [module.network.vpc_cidr]
   }
 
   ingress {
@@ -14,7 +14,7 @@ resource "aws_security_group" "app_sg" {
     from_port   = 3000
     to_port     = 3000
     protocol    = "tcp"
-    cidr_blocks = [aws_vpc.main.cidr_block]
+    cidr_blocks = [module.network.vpc_cidr]
   }
 
   egress {
